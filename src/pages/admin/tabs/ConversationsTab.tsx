@@ -215,7 +215,7 @@ export const ConversationsTab: React.FC = () => {
       </div>
 
       {/* Main Grid: List on Left, Thread Inspector on Right */}
-      <div style={{ display: 'grid', gridTemplateColumns: selectedConversation ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
+      <div className={selectedConversation ? 'conversations-split-grid' : ''} style={{ display: 'grid', gridTemplateColumns: selectedConversation ? '1fr 1fr' : '1fr', gap: '1.25rem' }}>
         
         {/* Left Column: Conversation List */}
         <div style={{
@@ -471,6 +471,13 @@ export const ConversationsTab: React.FC = () => {
         )}
 
       </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .conversations-split-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

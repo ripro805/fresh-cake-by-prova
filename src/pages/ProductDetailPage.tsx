@@ -123,7 +123,7 @@ export const ProductDetailPage: React.FC = () => {
         {/* Product Hero Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
           gap: 'clamp(2rem, 5vw, 4rem)',
           backgroundColor: 'var(--bg-surface)',
           padding: 'clamp(1.5rem, 4vw, 3rem)',

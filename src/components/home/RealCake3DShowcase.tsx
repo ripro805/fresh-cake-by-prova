@@ -411,8 +411,8 @@ export const RealCake3DShowcase: React.FC = () => {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: '0.75rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))',
+          gap: '0.65rem'
         }}>
           {REAL_CAKES.map((cake, idx) => {
             const isSelected = idx === selectedIndex;

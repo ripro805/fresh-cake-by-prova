@@ -262,29 +262,31 @@ export const AdminDashboard: React.FC = () => {
     <div style={{ backgroundColor: 'var(--bg-primary)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       
       {/* Admin Top Navigation Bar */}
-      <header style={{
+      <header className="admin-header" style={{
         backgroundColor: 'var(--brand-dark)',
         color: '#FFFFFF',
-        padding: '0.9rem 1.5rem',
+        padding: '0.85rem 1.25rem',
         display: 'flex',
+        flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'space-between',
+        gap: '0.75rem',
         borderBottom: '1px solid rgba(217, 185, 155, 0.2)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#FFFFFF', textDecoration: 'none' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: '#FFFFFF', textDecoration: 'none' }}>
             <BrandLogo size="sm" showWordmark={false} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 800, letterSpacing: '0.05em', lineHeight: 1.1 }}>
+              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', fontWeight: 800, letterSpacing: '0.05em', lineHeight: 1.1 }}>
                 FRESH CAKE
               </span>
-              <span style={{ fontSize: '0.68rem', letterSpacing: '0.2em', color: 'var(--brand-accent)' }}>
+              <span style={{ fontSize: '0.65rem', letterSpacing: '0.18em', color: 'var(--brand-accent)' }}>
                 by PROVA &bull; Admin
               </span>
             </div>
           </Link>
 
-          <span style={{
+          <span className="hide-xs" style={{
             fontSize: '0.72rem',
             padding: '0.2rem 0.65rem',
             borderRadius: 'var(--radius-full)',
@@ -300,9 +302,10 @@ export const AdminDashboard: React.FC = () => {
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <Link to="/" target="_blank" style={{ color: 'var(--brand-accent)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span>View Live Store</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: 'auto' }}>
+          <Link to="/" target="_blank" style={{ color: 'var(--brand-accent)', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+            <span className="hide-xs">View Live Store</span>
+            <span className="show-xs-inline" style={{ display: 'none' }}>Store</span>
             <ExternalLink size={14} />
           </Link>
 
@@ -313,7 +316,7 @@ export const AdminDashboard: React.FC = () => {
               navigate('/login', { replace: true });
             }}
             className="btn btn-secondary btn-sm"
-            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem', color: '#C62828' }}
+            style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', color: '#C62828', whiteSpace: 'nowrap' }}
           >
             <LogOut size={14} />
             <span>Sign Out</span>
@@ -562,7 +565,7 @@ export const AdminDashboard: React.FC = () => {
         </aside>
 
         {/* Main Content Area */}
-        <main style={{ flexGrow: 1, padding: '2rem', overflowY: 'auto' }}>
+        <main className="admin-main" style={{ flexGrow: 1, minWidth: 0, padding: '2rem', overflowY: 'auto' }}>
           
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
@@ -1171,7 +1174,7 @@ export const AdminDashboard: React.FC = () => {
                   Contact Information &amp; WhatsApp
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="responsive-2col">
                   <div className="form-group">
                     <label className="form-label">Store Hotline Phone:</label>
                     <input
@@ -1194,7 +1197,7 @@ export const AdminDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="responsive-2col">
                   <div className="form-group">
                     <label className="form-label">Baking House Address:</label>
                     <input
@@ -1222,7 +1225,7 @@ export const AdminDashboard: React.FC = () => {
                   Delivery Charges &amp; Mobile Payments
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+                <div className="responsive-3col">
                   <div className="form-group">
                     <label className="form-label">Inside Kushtia Town (৳):</label>
                     <input
@@ -1254,7 +1257,7 @@ export const AdminDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="responsive-2col">
                   <div className="form-group">
                     <label className="form-label">bKash Account Details:</label>
                     <input
@@ -1495,6 +1498,35 @@ export const AdminDashboard: React.FC = () => {
         </div>
       )}
 
+      <style>{`
+        @media (max-width: 900px) {
+          .admin-wrapper {
+            flex-direction: column !important;
+          }
+          .admin-sidebar {
+            width: 100% !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            border-right: none !important;
+            border-bottom: 1px solid var(--border-subtle) !important;
+            padding: 0.65rem 0.75rem !important;
+            gap: 0.4rem !important;
+            -webkit-overflow-scrolling: touch;
+          }
+          .admin-sidebar button {
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+            padding: 0.55rem 0.85rem !important;
+            font-size: 0.84rem !important;
+          }
+          .admin-main {
+            padding: 1.15rem 1rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .show-xs-inline { display: inline !important; }
+        }
+      `}</style>
     </div>
   );
 };

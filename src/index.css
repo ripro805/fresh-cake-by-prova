@@ -104,6 +104,8 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -111,7 +113,8 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, .font-serif {
@@ -739,7 +742,51 @@ button:disabled, .btn:disabled, input:disabled, textarea:disabled, select:disabl
 @media (max-width: 640px) {
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .container { padding-left: 1rem; padding-right: 1rem; }
-  .modal-content { padding: 1.25rem; }
+  .container-narrow { padding-left: 1rem; padding-right: 1rem; }
+  .section-padding { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .modal-overlay { padding: 0.75rem; }
+  .modal-content { padding: 1.25rem; border-radius: var(--radius-lg); max-height: 92dvh; }
+  .whatsapp-float { bottom: 16px; right: 16px; width: 52px; height: 52px; }
+}
+
+/* Global Mobile Responsiveness Utilities */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.responsive-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.responsive-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.responsive-4col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .responsive-2col,
+  .responsive-3col,
+  .responsive-4col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hide-xs { display: none !important; }
+  .brand-wordmark-title { font-size: 1.02rem !important; letter-spacing: 0.03em !important; }
+  .brand-wordmark-sub { font-size: 0.58rem !important; letter-spacing: 0.16em !important; }
+  .brand-logo-container { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; }
 }
 
 /* Profile Dropdown Items */

@@ -83,13 +83,13 @@ export const HomePage: React.FC = () => {
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 'clamp(2rem, 5vw, 4.5rem)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 'clamp(1.75rem, 5vw, 4.5rem)',
             alignItems: 'center'
           }}>
             
             {/* Left Column: Copy & CTAs */}
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                 <BrandLogo size="xs" showWordmark={true} />
                 <div className="section-tag" style={{ margin: 0 }}>
@@ -131,8 +131,9 @@ export const HomePage: React.FC = () => {
               {/* Brand Trust Metrics */}
               <div style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '1.75rem',
+                gap: '1rem 1.5rem',
                 paddingTop: '1.5rem',
                 borderTop: '1px solid var(--border-subtle)'
               }}>
@@ -170,7 +171,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Right Column: Real 3D Interactive Cake Studio */}
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative', minWidth: 0 }}>
               <RealCake3DInteractive />
             </div>
 
@@ -198,7 +199,7 @@ export const HomePage: React.FC = () => {
           }}>
             
             {/* 1. CAKES CARD (Prominent & Large, 6 columns on desktop) */}
-            <div style={{
+            <div className="specialty-card-wide" style={{
               gridColumn: 'span 6',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -240,7 +241,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* 2. DONUTS CARD (3 columns) */}
-            <div style={{
+            <div className="specialty-card-narrow" style={{
               gridColumn: 'span 3',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -276,7 +277,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* 3. MOMOS CARD (3 columns) */}
-            <div style={{
+            <div className="specialty-card-narrow" style={{
               gridColumn: 'span 3',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -317,8 +318,8 @@ export const HomePage: React.FC = () => {
         {/* Responsive grid styles for categories */}
         <style>{`
           @media (max-width: 960px) {
-            .homepage-wrapper [style*="grid-column: span 6"],
-            .homepage-wrapper [style*="grid-column: span 3"] {
+            .specialty-card-wide,
+            .specialty-card-narrow {
               grid-column: span 12 !important;
             }
           }
@@ -483,7 +484,7 @@ export const HomePage: React.FC = () => {
         <div className="container" style={{ padding: '4.5rem 1.5rem' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '3rem',
             alignItems: 'center'
           }}>
@@ -557,7 +558,7 @@ export const HomePage: React.FC = () => {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '2rem'
           }}>
             {/* Donut Showcase Card */}
@@ -695,7 +696,7 @@ export const HomePage: React.FC = () => {
         <div className="container">
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: 'clamp(2rem, 5vw, 4.5rem)',
             alignItems: 'center'
           }}>
@@ -766,7 +767,7 @@ export const HomePage: React.FC = () => {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '1.75rem'
           }}>
             <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>

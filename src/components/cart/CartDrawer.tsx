@@ -34,27 +34,30 @@ export const CartDrawer: React.FC = () => {
       onClick={() => setIsCartDrawerOpen(false)}
     >
       <div
+        className="cart-drawer-panel"
         style={{
-          width: '100%',
-          maxWidth: '440px',
-          height: '100%',
+          width: 'min(440px, 100vw)',
+          maxWidth: '100vw',
+          height: '100dvh',
           backgroundColor: 'var(--bg-primary)',
           boxShadow: 'var(--shadow-xl)',
           display: 'flex',
           flexDirection: 'column',
-          animation: 'slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+          animation: 'slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          overflow: 'hidden'
         }}
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Drawer Header */}
         <div style={{
-          padding: '1.25rem 1.5rem',
+          padding: '1rem 1.15rem',
           borderBottom: '1px solid var(--border-subtle)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          backgroundColor: 'var(--bg-surface)'
+          backgroundColor: 'var(--bg-surface)',
+          flexShrink: 0
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <BrandLogo size="xs" showWordmark={false} />
@@ -92,7 +95,7 @@ export const CartDrawer: React.FC = () => {
         </div>
 
         {/* Cart Item List */}
-        <div style={{ flexGrow: 1, overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
+        <div style={{ flexGrow: 1, overflowY: 'auto', padding: '1rem 1.15rem' }}>
           {!currentUser ? (
             <div style={{ textAlign: 'center', padding: '3.5rem 1rem' }}>
               <div style={{
@@ -269,9 +272,10 @@ export const CartDrawer: React.FC = () => {
         {/* Drawer Footer with Subtotal & Actions */}
         {currentUser && cart.length > 0 && (
           <div style={{
-            padding: '1.25rem 1.5rem',
+            padding: '1rem 1.15rem',
             borderTop: '1px solid var(--border-subtle)',
-            backgroundColor: 'var(--bg-surface)'
+            backgroundColor: 'var(--bg-surface)',
+            flexShrink: 0
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
               <span style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Subtotal</span>

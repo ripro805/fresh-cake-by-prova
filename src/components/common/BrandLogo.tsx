@@ -104,6 +104,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         }}
       >
         <span
+          className="brand-wordmark-title"
           style={{
             fontFamily: 'var(--font-serif)',
             fontSize: pixelSize >= 64 ? '1.75rem' : pixelSize >= 44 ? '1.35rem' : '1.1rem',
@@ -116,6 +117,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           FRESH CAKE
         </span>
         <span
+          className="brand-wordmark-sub"
           style={{
             fontSize: pixelSize >= 64 ? '0.8rem' : '0.68rem',
             fontWeight: 700,

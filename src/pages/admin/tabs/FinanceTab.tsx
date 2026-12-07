@@ -300,7 +300,7 @@ export const FinanceTab: React.FC = () => {
                 </select>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="responsive-2col">
                 <div className="form-group">
                   <label className="form-label">Amount (৳) *</label>
                   <input

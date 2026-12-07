@@ -1557,7 +1557,7 @@ export const AccountPage: React.FC = () => {
 
               <div className="form-group" style={{ marginBottom: '1rem' }}>
                 <label className="form-label">Payment Method *</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: '0.5rem' }}>
                   {(['cod', 'bkash', 'nagad'] as const).map(pm => (
                     <button
                       key={pm}
@@ -1584,7 +1584,7 @@ export const AccountPage: React.FC = () => {
                   <p style={{ margin: '0 0 8px 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                     Send payment to <strong>01308516242</strong> (Personal) via {convertPaymentMethod.toUpperCase()} and enter details below:
                   </p>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                  <div className="responsive-2col" style={{ gap: '0.75rem' }}>
                     <div>
                       <label className="form-label" style={{ fontSize: '0.78rem' }}>TrxID *</label>
                       <input

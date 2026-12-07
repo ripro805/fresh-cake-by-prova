@@ -786,9 +786,9 @@ export const RealCake3DInteractive: React.FC = () => {
       {/* Flavor Selection Carousel Ribbon */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(3, 1fr)',
-        gap: '0.5rem',
-        padding: '0.75rem 1.25rem',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
+        gap: '0.45rem',
+        padding: '0.65rem 0.85rem',
         backgroundColor: 'var(--bg-secondary)',
         borderTop: '1px solid var(--border-subtle)',
         borderBottom: '1px solid var(--border-subtle)'

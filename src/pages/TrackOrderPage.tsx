@@ -214,12 +214,13 @@ export const TrackOrderPage: React.FC = () => {
 
             {/* Stepper Progress Bar (when not cancelled) */}
             {searchedOrder.order_status !== 'Cancelled' ? (
-              <div style={{ marginBottom: '2.5rem' }}>
+              <div style={{ marginBottom: '2.5rem', overflowX: 'auto', paddingBottom: '0.5rem' }}>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: `repeat(${STATUS_STEPS.length}, 1fr)`,
+                  gridTemplateColumns: `repeat(${STATUS_STEPS.length}, minmax(72px, 1fr))`,
+                  minWidth: '430px',
                   position: 'relative',
-                  marginBottom: '1rem'
+                  marginBottom: '0.5rem'
                 }}>
                   {/* Connecting Line */}
                   <div style={{

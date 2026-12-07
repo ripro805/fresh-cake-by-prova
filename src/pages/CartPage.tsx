@@ -84,11 +84,11 @@ export const CartPage: React.FC = () => {
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2.5rem' }}>
+        <div className="cart-layout-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
           
           {/* Items Table (8 cols) */}
-          <div style={{ gridColumn: 'span 8' }} className="cart-items-col">
-            <div style={{
+          <div style={{ gridColumn: 'span 8', minWidth: 0 }} className="cart-items-col">
+            <div className="cart-card-box" style={{
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
               border: '1px solid var(--border-subtle)',
@@ -101,9 +101,11 @@ export const CartPage: React.FC = () => {
                   return (
                     <div
                       key={`${item.product.id}-${item.selectedVariant.id}-${item.selectedFlavor || ''}-${index}`}
+                      className="cart-item-row"
                       style={{
                         display: 'flex',
-                        gap: '1.25rem',
+                        flexWrap: 'wrap',
+                        gap: '1rem',
                         paddingBottom: '1.5rem',
                         borderBottom: index < cart.length - 1 ? '1px solid var(--border-subtle)' : 'none',
                         alignItems: 'center'
@@ -112,9 +114,10 @@ export const CartPage: React.FC = () => {
                       <img
                         src={item.product.images[0] || '/images/hero_cake.jpg'}
                         alt={item.product.name}
+                        className="cart-item-img"
                         style={{
-                          width: '90px',
-                          height: '90px',
+                          width: '84px',
+                          height: '84px',
                           borderRadius: 'var(--radius-md)',
                           objectFit: 'cover',
                           backgroundColor: 'var(--bg-secondary)',
@@ -122,8 +125,8 @@ export const CartPage: React.FC = () => {
                         }}
                       />
 
-                      <div style={{ flexGrow: 1 }}>
-                        <Link to={`/product/${item.product.slug}`} style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)', display: 'block', marginBottom: '3px' }}>
+                      <div style={{ flex: '1 1 160px', minWidth: 0 }}>
+                        <Link to={`/product/${item.product.slug}`} style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-primary)', display: 'block', marginBottom: '3px' }}>
                           {item.product.name}
                         </Link>
                         <div style={{ fontSize: '0.82rem', color: 'var(--brand-secondary)', fontWeight: 600 }}>
@@ -139,43 +142,48 @@ export const CartPage: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Quantity control */}
-                      <div style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        border: '1px solid var(--border-subtle)',
-                        borderRadius: 'var(--radius-full)',
-                        backgroundColor: 'var(--bg-surface)'
-                      }}>
+                      <div className="cart-item-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginLeft: 'auto' }}>
+                        {/* Quantity control */}
+                        <div style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          border: '1px solid var(--border-subtle)',
+                          borderRadius: 'var(--radius-full)',
+                          backgroundColor: 'var(--bg-surface)'
+                        }}>
+                          <button
+                            onClick={() => updateQuantity(item.product.id, item.selectedVariant.id, item.quantity - 1, item.selectedFlavor)}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 10px' }}
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus size={14} />
+                          </button>
+                          <span style={{ fontWeight: 700, minWidth: '22px', textAlign: 'center' }}>
+                            {item.quantity}
+                          </span>
+                          <button
+                            onClick={() => updateQuantity(item.product.id, item.selectedVariant.id, item.quantity + 1, item.selectedFlavor)}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 10px' }}
+                            aria-label="Increase quantity"
+                          >
+                            <Plus size={14} />
+                          </button>
+                        </div>
+
+                        {/* Line total */}
+                        <div style={{ fontWeight: 800, fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--brand-primary)', minWidth: '75px', textAlign: 'right' }}>
+                          {settings.currency} {itemPrice * item.quantity}
+                        </div>
+
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.selectedVariant.id, item.quantity - 1, item.selectedFlavor)}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 12px' }}
+                          onClick={() => removeFromCart(item.product.id, item.selectedVariant.id, item.selectedFlavor)}
+                          style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px' }}
+                          title="Remove"
+                          aria-label="Remove item"
                         >
-                          <Minus size={14} />
-                        </button>
-                        <span style={{ fontWeight: 700, minWidth: '24px', textAlign: 'center' }}>
-                          {item.quantity}
-                        </span>
-                        <button
-                          onClick={() => updateQuantity(item.product.id, item.selectedVariant.id, item.quantity + 1, item.selectedFlavor)}
-                          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px 12px' }}
-                        >
-                          <Plus size={14} />
+                          <Trash2 size={18} />
                         </button>
                       </div>
-
-                      {/* Line total */}
-                      <div style={{ fontWeight: 800, fontFamily: 'var(--font-serif)', fontSize: '1.2rem', color: 'var(--brand-primary)', minWidth: '90px', textAlign: 'right' }}>
-                        {settings.currency} {itemPrice * item.quantity}
-                      </div>
-
-                      <button
-                        onClick={() => removeFromCart(item.product.id, item.selectedVariant.id, item.selectedFlavor)}
-                        style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px' }}
-                        title="Remove"
-                      >
-                        <Trash2 size={18} />
-                      </button>
                     </div>
                   );
                 })}
@@ -247,6 +255,12 @@ export const CartPage: React.FC = () => {
       <style>{`
         @media (max-width: 900px) {
           .cart-items-col, .cart-summary-col { grid-column: span 12 !important; }
+          .cart-layout-grid { gap: 1.5rem !important; }
+        }
+        @media (max-width: 640px) {
+          .cart-card-box { padding: 1rem !important; }
+          .cart-item-img { width: 68px !important; height: 68px !important; }
+          .cart-item-actions { width: 100%; justify-content: space-between; padding-top: 0.5rem; border-top: 1px dashed var(--border-subtle); }
         }
       `}</style>
     </div>

@@ -542,7 +542,7 @@ export const CustomCakePage: React.FC = () => {
                   Please give us your event date so our kitchen can reserve your oven slot.
                 </p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                <div className="responsive-2col" style={{ marginBottom: '1rem' }}>
                   <div className="form-group" style={{ margin: 0 }}>
                     <label className="form-label">Your Full Name *</label>
                     <input
@@ -568,7 +568,7 @@ export const CustomCakePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+                <div className="responsive-2col" style={{ marginBottom: '1.25rem' }}>
                   <div className="form-group" style={{ margin: 0 }}>
                     <label className="form-label">Required Delivery Date *</label>
                     <input
@@ -593,7 +593,7 @@ export const CustomCakePage: React.FC = () => {
                 </div>
 
                 {/* Delivery vs Pickup Radio */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+                <div className="responsive-2col" style={{ marginBottom: '1.25rem' }}>
                   <button
                     type="button"
                     onClick={() => setDeliveryType('delivery')}

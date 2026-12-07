@@ -187,18 +187,18 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         <form onSubmit={handleOrderSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2.5rem' }}>
+          <div className="checkout-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
             
             {/* Left Column: Customer Info & Payment (7 cols) */}
-            <div style={{ gridColumn: 'span 7' }} className="checkout-main-col">
+            <div style={{ gridColumn: 'span 7', minWidth: 0 }} className="checkout-main-col">
               
               {/* 1. Customer Information Card */}
-              <div style={{
+              <div className="checkout-card" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border-subtle)',
                 padding: '2rem',
-                marginBottom: '2rem',
+                marginBottom: '1.5rem',
                 boxShadow: 'var(--shadow-sm)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
@@ -206,7 +206,7 @@ export const CheckoutPage: React.FC = () => {
                   <h3 style={{ fontSize: '1.25rem', margin: 0 }}>Customer Contact</h3>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                <div className="responsive-2col" style={{ marginBottom: '1rem' }}>
                   <div className="form-group" style={{ margin: 0 }}>
                     <label className="form-label">Full Name *</label>
                     <input
@@ -245,12 +245,12 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               {/* 2. Delivery Options Card */}
-              <div style={{
+              <div className="checkout-card" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border-subtle)',
                 padding: '2rem',
-                marginBottom: '2rem',
+                marginBottom: '1.5rem',
                 boxShadow: 'var(--shadow-sm)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
@@ -259,7 +259,7 @@ export const CheckoutPage: React.FC = () => {
                 </div>
 
                 {/* Delivery vs Pickup Radio Tabs */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+                <div className="responsive-2col" style={{ marginBottom: '1.5rem' }}>
                   <button
                     type="button"
                     onClick={() => setDeliveryType('delivery')}
@@ -386,7 +386,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
 
               {/* 3. Payment Methods Card */}
-              <div style={{
+              <div className="checkout-card" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border-subtle)',
@@ -490,7 +490,7 @@ export const CheckoutPage: React.FC = () => {
                       3. Enter the transaction ID and your sender number below:
                     </p>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="responsive-2col">
                       <div className="form-group" style={{ margin: 0 }}>
                         <label className="form-label">Transaction ID (TrxID) *</label>
                         <input
@@ -534,8 +534,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Right Column: Order Review & Total (5 cols) */}
-            <div style={{ gridColumn: 'span 5' }} className="checkout-sidebar-col">
-              <div style={{
+            <div style={{ gridColumn: 'span 5', minWidth: 0 }} className="checkout-sidebar-col">
+              <div className="checkout-card" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 border: '1px solid var(--border-subtle)',
@@ -670,6 +670,10 @@ export const CheckoutPage: React.FC = () => {
       <style>{`
         @media (max-width: 900px) {
           .checkout-main-col, .checkout-sidebar-col { grid-column: span 12 !important; }
+          .checkout-grid { gap: 1.5rem !important; }
+        }
+        @media (max-width: 640px) {
+          .checkout-card { padding: 1.25rem !important; border-radius: var(--radius-lg) !important; }
         }
       `}</style>
     </div>

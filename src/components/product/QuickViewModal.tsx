@@ -46,7 +46,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
     <div className="modal-overlay" onClick={onClose}>
       <div 
         className="modal-content" 
-        style={{ maxWidth: '820px', padding: 0, overflow: 'hidden' }}
+        style={{ maxWidth: '820px', padding: 0, overflowY: 'auto' }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -72,7 +72,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           <X size={18} />
         </button>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
           
           {/* Gallery Media */}
           <div style={{ backgroundColor: 'var(--bg-secondary)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>

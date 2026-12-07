@@ -266,13 +266,13 @@ export const WhatsAppButton: React.FC = () => {
       {/* Main Support Chat Window */}
       {isOpen && (
         <div
+          className="whatsapp-chat-window"
           style={{
             position: 'fixed',
-            bottom: '96px',
-            right: '24px',
-            width: 'clamp(320px, 90vw, 390px)',
-            height: '560px',
-            maxHeight: 'calc(100vh - 120px)',
+            bottom: '84px',
+            right: '16px',
+            width: 'min(390px, calc(100vw - 24px))',
+            height: 'min(560px, calc(100dvh - 108px))',
             backgroundColor: 'var(--bg-surface)',
             borderRadius: 'var(--radius-xl)',
             border: '1px solid var(--border-subtle)',

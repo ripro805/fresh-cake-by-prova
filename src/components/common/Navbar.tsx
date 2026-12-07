@@ -143,24 +143,28 @@ export const Navbar: React.FC = () => {
     <>
       {/* Top Announcement Bar */}
       {settings.announcement_bar && (
-        <div style={{
-          backgroundColor: 'var(--brand-primary)',
-          color: '#FAF6EF',
-          padding: '0.45rem 1rem',
-          textAlign: 'center',
-          fontSize: '0.82rem',
-          fontWeight: 500,
-          letterSpacing: '0.04em',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.5rem',
-          zIndex: 60,
-          position: 'relative'
-        }}>
-          <Sparkles size={14} style={{ color: 'var(--brand-accent)' }} />
+        <div
+          className="announcement-bar"
+          style={{
+            backgroundColor: 'var(--brand-primary)',
+            color: '#FAF6EF',
+            padding: '0.45rem 0.75rem',
+            textAlign: 'center',
+            fontSize: '0.8rem',
+            fontWeight: 500,
+            letterSpacing: '0.03em',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.35rem 0.5rem',
+            zIndex: 60,
+            position: 'relative'
+          }}
+        >
+          <Sparkles size={13} style={{ color: 'var(--brand-accent)', flexShrink: 0 }} />
           <span>{settings.announcement_bar}</span>
-          <span style={{ opacity: 0.7, margin: '0 0.5rem' }}>|</span>
+          <span className="hide-xs" style={{ opacity: 0.7, margin: '0 0.25rem' }}>|</span>
           <a 
             href={`tel:${settings.phone}`} 
             style={{ 
@@ -168,7 +172,8 @@ export const Navbar: React.FC = () => {
               fontWeight: 600, 
               display: 'inline-flex', 
               alignItems: 'center', 
-              gap: '4px' 
+              gap: '4px',
+              whiteSpace: 'nowrap'
             }}
           >
             <Phone size={12} /> {settings.phone}
@@ -189,37 +194,41 @@ export const Navbar: React.FC = () => {
           transition: 'all var(--transition-normal)'
         }}
       >
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '82px' }}>
+        <div className="container navbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '78px', gap: '0.5rem' }}>
           
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            style={{
-              display: 'none',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--brand-primary)',
-              padding: '6px'
-            }}
-            className="mobile-nav-toggle"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{
+                display: 'none',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--brand-primary)',
+                padding: '6px',
+                flexShrink: 0
+              }}
+              className="mobile-nav-toggle"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
 
-          {/* Brand Logo & Wordmark */}
-          <Link 
-            to="/" 
-            style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center',
-              textDecoration: 'none'
-            }}
-            aria-label="FRESH CAKE by PROVA - Home"
-          >
-            <BrandLogo id="navbar-brand-logo" size="md" showWordmark={true} withContainerBorder={true} />
-          </Link>
+            {/* Brand Logo & Wordmark */}
+            <Link 
+              to="/" 
+              style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center',
+                textDecoration: 'none',
+                minWidth: 0
+              }}
+              aria-label="FRESH CAKE by PROVA - Home"
+            >
+              <BrandLogo id="navbar-brand-logo" size="md" showWordmark={true} withContainerBorder={true} />
+            </Link>
+          </div>
 
           {/* Desktop Navigation Links */}
           <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '1.85rem' }}>
@@ -464,7 +473,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Action Icons: Search, Profile, Wishlist, Cart */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          <div className="navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
             
             {/* Search Trigger Button */}
             <button
@@ -531,21 +540,22 @@ export const Navbar: React.FC = () => {
 
                 {/* Profile Dropdown Menu */}
                 {profileMenuOpen && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: 'calc(100% + 12px)',
-                      right: 0,
-                      width: '290px',
-                      backgroundColor: 'var(--bg-surface)',
-                      borderRadius: 'var(--radius-lg)',
-                      border: '1px solid var(--border-subtle)',
-                      boxShadow: 'var(--shadow-xl)',
-                      zIndex: 100,
-                      overflow: 'hidden',
-                      animation: 'slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1)'
-                    }}
-                  >
+                    <div
+                      className="profile-dropdown-menu"
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 12px)',
+                        right: 0,
+                        width: 'min(290px, calc(100vw - 24px))',
+                        backgroundColor: 'var(--bg-surface)',
+                        borderRadius: 'var(--radius-lg)',
+                        border: '1px solid var(--border-subtle)',
+                        boxShadow: 'var(--shadow-xl)',
+                        zIndex: 100,
+                        overflow: 'hidden',
+                        animation: 'slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1)'
+                      }}
+                    >
                     {/* Header based on Role */}
                     {isAdmin ? (
                       /* Admin Header */
@@ -737,10 +747,11 @@ export const Navbar: React.FC = () => {
             {/* Wishlist Icon */}
             <Link
               to="/account?tab=wishlist"
+              className="hide-xs"
               style={{
                 position: 'relative',
                 color: 'var(--text-primary)',
-                padding: '8px',
+                padding: '6px',
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
@@ -775,34 +786,36 @@ export const Navbar: React.FC = () => {
             {/* Cart Drawer Trigger Button */}
             <button
               onClick={() => setIsCartDrawerOpen(true)}
+              className="navbar-cart-btn"
               style={{
                 position: 'relative',
                 backgroundColor: 'var(--brand-primary)',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 'var(--radius-full)',
-                padding: '0.55rem 1.15rem',
+                padding: '0.5rem 0.9rem',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.5rem',
+                gap: '0.4rem',
                 fontWeight: 600,
-                fontSize: '0.9rem',
+                fontSize: '0.88rem',
                 boxShadow: 'var(--shadow-sm)',
-                transition: 'all var(--transition-fast)'
+                transition: 'all var(--transition-fast)',
+                flexShrink: 0
               }}
               aria-label="View Shopping Cart"
             >
-              <ShoppingBag size={18} />
-              <span>Cart</span>
+              <ShoppingBag size={17} />
+              <span className="hide-xs">Cart</span>
               <span style={{
                 backgroundColor: 'var(--bg-primary)',
                 color: 'var(--brand-primary)',
                 borderRadius: 'var(--radius-full)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
-                padding: '0.1rem 0.5rem',
-                marginLeft: '2px'
+                padding: '0.1rem 0.45rem',
+                marginLeft: '1px'
               }}>
                 {cartCount}
               </span>
@@ -820,8 +833,8 @@ export const Navbar: React.FC = () => {
             animation: 'fadeIn 0.2s ease'
           }}>
             <div className="container">
-              <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '0.75rem', maxWidth: '640px', margin: '0 auto' }}>
-                <div style={{ position: 'relative', flexGrow: 1 }}>
+              <form onSubmit={handleSearchSubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', maxWidth: '640px', margin: '0 auto' }}>
+                <div style={{ position: 'relative', flex: '1 1 200px' }}>
                   <input
                     type="text"
                     value={searchQuery}
@@ -1032,7 +1045,12 @@ export const Navbar: React.FC = () => {
       <style>{`
         @media (max-width: 960px) {
           .desktop-nav { display: none !important; }
-          .mobile-nav-toggle { display: block !important; }
+          .mobile-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
+        }
+        @media (max-width: 640px) {
+          .navbar-inner { height: 68px !important; }
+          .navbar-actions { gap: 0.2rem !important; }
+          .navbar-cart-btn { padding: 0.45rem 0.7rem !important; }
         }
       `}</style>
     </>
