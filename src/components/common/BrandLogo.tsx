@@ -85,12 +85,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <div
+      className="brand-logo-wrap"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: wordmarkDirection === 'column' ? '0.35rem' : '0.75rem',
+        gap: wordmarkDirection === 'column' ? '0.35rem' : '0.7rem',
         flexDirection: wordmarkDirection,
-        cursor: onClick ? 'pointer' : 'default'
+        cursor: onClick ? 'pointer' : 'default',
+        minWidth: 0,
+        maxWidth: '100%'
       }}
       onClick={onClick}
     >
@@ -100,7 +103,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: wordmarkDirection === 'column' ? 'center' : 'flex-start',
-          lineHeight: 1.15
+          lineHeight: 1.15,
+          minWidth: 0
         }}
       >
         <span

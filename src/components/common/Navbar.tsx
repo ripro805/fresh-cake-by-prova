@@ -196,7 +196,7 @@ export const Navbar: React.FC = () => {
       >
         <div className="container navbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '78px', gap: '0.5rem' }}>
           
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
+          <div className="navbar-brand-group" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flex: '1 1 auto', minWidth: 0, overflow: 'hidden' }}>
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -212,7 +212,7 @@ export const Navbar: React.FC = () => {
               className="mobile-nav-toggle"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
             {/* Brand Logo & Wordmark */}
@@ -222,7 +222,8 @@ export const Navbar: React.FC = () => {
                 display: 'inline-flex', 
                 alignItems: 'center',
                 textDecoration: 'none',
-                minWidth: 0
+                minWidth: 0,
+                maxWidth: '100%'
               }}
               aria-label="FRESH CAKE by PROVA - Home"
             >
@@ -1048,9 +1049,10 @@ export const Navbar: React.FC = () => {
           .mobile-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
         }
         @media (max-width: 640px) {
-          .navbar-inner { height: 68px !important; }
-          .navbar-actions { gap: 0.2rem !important; }
-          .navbar-cart-btn { padding: 0.45rem 0.7rem !important; }
+          .navbar-inner { height: 64px !important; gap: 0.35rem !important; }
+          .navbar-actions { gap: 0.1rem !important; }
+          .navbar-actions button, .navbar-actions a { padding: 5px !important; }
+          .navbar-cart-btn { padding: 0.4rem 0.65rem !important; font-size: 0.82rem !important; }
         }
       `}</style>
     </>

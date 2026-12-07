@@ -52,6 +52,7 @@ export const WhatsAppButton: React.FC = () => {
   const [guestPhone, setGuestPhone] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
+  const [whatsappFallbackMsg, setWhatsappFallbackMsg] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const pollIntervalRef = useRef<number | null>(null);
@@ -169,7 +170,15 @@ export const WhatsAppButton: React.FC = () => {
           setMessages(res.messages || []);
           localStorage.setItem(CONV_REF_STORAGE, res.reference);
           setInputText('');
-          showToast(`Live inquiry connected! Reference: ${res.reference}`, 'success');
+          if (res.whatsapp_forwarded) {
+            setWhatsappFallbackMsg(null);
+            showToast(`Message sent to Admin WhatsApp! Ref: ${res.reference}`, 'success');
+          } else {
+            setWhatsappFallbackMsg(
+              `Hello FRESH CAKE by PROVA! [Ref: ${res.reference}]\nName: ${payload.guest_name}${payload.guest_phone ? `\nPhone: ${payload.guest_phone}` : ''}\nMessage: ${messageText}`
+            );
+            showToast(`Ticket ${res.reference} saved! Tap "Send to Admin WhatsApp" below to notify on WhatsApp.`, 'info');
+          }
         }
       } else {
         // Send to existing conversation
@@ -189,6 +198,13 @@ export const WhatsAppButton: React.FC = () => {
         if (res && res.id) {
           // Replace optimistic message with confirmed server message
           setMessages(prev => prev.map(m => m.id === optimisticMsg.id ? res : m));
+          if (res.whatsapp_forwarded) {
+            setWhatsappFallbackMsg(null);
+          } else {
+            setWhatsappFallbackMsg(
+              `Hello FRESH CAKE by PROVA! [Ref: ${conversation.reference}]\nName: ${currentUser?.name || guestName || 'Customer'}\nMessage: ${messageText}`
+            );
+          }
         }
       }
     } catch (err: any) {
@@ -593,6 +609,48 @@ export const WhatsAppButton: React.FC = () => {
             })}
 
             <div ref={messagesEndRef} />
+
+            {/* One-Tap WhatsApp Forward Banner when Meta Cloud API is not configured */}
+            {whatsappFallbackMsg && (
+              <div
+                style={{
+                  backgroundColor: '#ECFDF5',
+                  border: '1px solid #A7F3D0',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '0.75rem 0.9rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.5rem',
+                  marginTop: '0.25rem'
+                }}
+              >
+                <div style={{ fontSize: '0.76rem', color: '#065F46', fontWeight: 600, lineHeight: 1.4 }}>
+                  Ticket saved to Admin Dashboard! Tap below to also deliver this message directly to Admin&apos;s WhatsApp:
+                </div>
+                <a
+                  href={getWhatsAppUrl(settings.whatsapp_number || '01308516242', whatsappFallbackMsg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setWhatsappFallbackMsg(null)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    backgroundColor: '#25D366',
+                    color: '#FFFFFF',
+                    padding: '0.5rem 0.85rem',
+                    borderRadius: 'var(--radius-sm)',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none'
+                  }}
+                >
+                  <MessageCircle size={15} />
+                  <span>Send to Admin WhatsApp ({settings.whatsapp_number || '01308516242'})</span>
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Guest Identity Form if not logged in and no conversation yet */}

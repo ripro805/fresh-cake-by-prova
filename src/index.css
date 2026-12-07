@@ -782,11 +782,19 @@ button:disabled, .btn:disabled, input:disabled, textarea:disabled, select:disabl
   }
 }
 
+@media (max-width: 768px) {
+  .brand-logo-wrap { gap: 0.45rem !important; }
+  .brand-wordmark-title { font-size: 0.96rem !important; letter-spacing: 0.02em !important; }
+  .brand-wordmark-sub { font-size: 0.56rem !important; letter-spacing: 0.14em !important; }
+  .brand-logo-container { width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important; }
+}
+
 @media (max-width: 480px) {
   .hide-xs { display: none !important; }
-  .brand-wordmark-title { font-size: 1.02rem !important; letter-spacing: 0.03em !important; }
-  .brand-wordmark-sub { font-size: 0.58rem !important; letter-spacing: 0.16em !important; }
-  .brand-logo-container { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; }
+  .brand-logo-wrap { gap: 0.35rem !important; }
+  .brand-wordmark-title { font-size: 0.86rem !important; letter-spacing: 0.015em !important; }
+  .brand-wordmark-sub { font-size: 0.52rem !important; letter-spacing: 0.12em !important; }
+  .brand-logo-container { width: 30px !important; height: 30px !important; min-width: 30px !important; min-height: 30px !important; }
 }
 
 /* ==========================================================================

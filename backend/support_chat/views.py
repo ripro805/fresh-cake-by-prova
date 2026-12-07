@@ -108,9 +108,11 @@ class SupportConversationViewSet(viewsets.GenericViewSet):
         )
 
         # Forward to Owner Admin's WhatsApp
-        WhatsAppService.forward_customer_message(conv, msg)
+        forwarded = WhatsAppService.forward_customer_message(conv, msg)
 
-        return Response(SupportConversationSerializer(conv).data, status=status.HTTP_201_CREATED)
+        res_data = dict(SupportConversationSerializer(conv).data)
+        res_data['whatsapp_forwarded'] = forwarded
+        return Response(res_data, status=status.HTTP_201_CREATED)
 
     @extend_schema(summary="Retrieve conversation details and messages")
     def retrieve(self, request, pk=None):
@@ -149,9 +151,11 @@ class SupportConversationViewSet(viewsets.GenericViewSet):
         conv.save(update_fields=['last_message_at', 'status'])
 
         # Forward to admin's WhatsApp
-        WhatsAppService.forward_customer_message(conv, msg)
+        forwarded = WhatsAppService.forward_customer_message(conv, msg)
 
-        return Response(SupportMessageSerializer(msg).data, status=status.HTTP_201_CREATED)
+        res_data = dict(SupportMessageSerializer(msg).data)
+        res_data['whatsapp_forwarded'] = forwarded
+        return Response(res_data, status=status.HTTP_201_CREATED)
 
     @extend_schema(summary="Poll for latest messages (real-time chat synchronization)")
     @action(detail=True, methods=['get'], url_path='poll')
