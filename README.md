@@ -10,8 +10,8 @@
   [![Commercial Commission](https://img.shields.io/badge/Project_Type-Commercial_Paid_Client-FFD700?style=for-the-badge&logo=codeforces&logoColor=black)](https://github.com/ripro805/fresh-cake-by-prova)
   [![Client Status](https://img.shields.io/badge/Status-Production_Commissioned-success?style=for-the-badge)](https://fresh-cake-by-prova.onrender.com/)
   [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-  [![Django 5](https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![Django 5](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
   [![Neon PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL_18-00E599?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
   [![Cloudinary CDN](https://img.shields.io/badge/Cloudinary-Media_CDN-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)](https://cloudinary.com/)
   [![Render Live](https://img.shields.io/badge/Render-Backend_Live-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://fresh-cake-by-prova.onrender.com/)
@@ -32,7 +32,7 @@
 
 | Metric | Project Specification |
 | :--- | :--- |
-| **Client** | **Fresh Cake By Prova** (Kushtia, Khulna Division, Bangladesh) |
+| **Client** | **Fresh Cake by Prova** (Kushtia, Khulna Division, Bangladesh) |
 | **Industry** | Gourmet Bakery, Customized Celebration Cakes & Quick-Service Patisserie |
 | **Engagement Scope** | End-to-End Bespoke Commercial Development (UI/UX Branding, Full-Stack Architecture, Real-Time Cake Quotation Studio, WhatsApp CRM, and Back-Office ERP) |
 | **Delivery Model** | Paid Commercial Commission |
@@ -58,15 +58,18 @@ Before commissioning this platform, **Fresh Cake by Prova** faced severe operati
 ## 💡 Engineered Solutions & Enterprise Features
 
 ### 🍰 1. Artisan Consumer Storefront
-* **Interactive 4-Step Custom Cake Studio**:
+* **Interactive 5-Step Custom Cake Studio**:
   * Step 1: Occasion selection (Wedding, Birthday, Anniversary, Corporate) & weight tiers (1 to 5+ lbs).
   * Step 2: Flavor, filling & sponge profiling (Red Velvet, Belgian Truffle, Lotus Biscoff, Caramel Pistachio).
   * Step 3: Aesthetic color palette selection & direct customer inspiration photo uploads powered by **Cloudinary CDN**.
   * Step 4: Delivery scheduling (exact date & time slots) with dynamic venue delivery fee calculation.
+  * Step 5: Complete quotation review & direct submission to the bakery kitchen.
+* **Interactive 3D Cake Preview**: Real-time 3D cake inspection powered by **Three.js** with flavor switching and layer cutaways.
 * **Multi-Category Catalog**: Instant reactive filtering across *Celebration Cakes*, *Brioche Donuts*, *Steamed Momos*, and *Artisan Tub Cakes* with variant price switching and dietary indicators.
-* **Persistent Drawer Cart & Checkout**:
+* **Mobile-First Responsive Cart & Checkout**:
+  * Responsive slide-over bag drawer (`100dvh`) and touch-friendly checkout flow.
   * Real-time coupon engine with discount deductions.
-  * Localized delivery fee computation (*Inside Kushtia Town: ৳50*, *Outside Delivery Zones: ৳150*, *Studio Pickup: ৳0*).
+  * Localized delivery fee computation (*Inside Kushtia Town: ৳50*, *Outside Delivery Zones: ৳150*, *Store Pickup: ৳0*).
   * Multi-method payment capture (bKash Personal/Merchant, Nagad, Cash on Delivery) with transaction validation.
 * **Chronological Order Tracker**: Customers inspect live milestones: *Order Placed* → *Confirmed* → *Baking in Progress* → *Quality Check* → *Out for Delivery* → *Delivered*.
 
@@ -79,7 +82,8 @@ Before commissioning this platform, **Fresh Cake by Prova** faced severe operati
   * Seamless handover to WhatsApp with a single tap.
   * Built-in Django webhooks for Meta WhatsApp Cloud API bidirectional sync.
 
-### 🏢 3. Enterprise Owner ERP & Admin Portal
+### 🏢 3. Enterprise Owner ERP & Mobile Admin Portal
+* **Phone-First Admin Management**: Responsive horizontal tab navigation on mobile devices so the bakery owner can manage orders, verify payments, update stock, and reply to customer tickets directly from a smartphone.
 * **Financial Ledger & Profitability**:
   * Real-time revenue tracking, gross sales, net margins, and operational expenditure logging.
   * Categorized business expenses (raw materials, utilities, packaging, rider delivery fees).
@@ -113,8 +117,8 @@ flowchart TD
     end
 
     subgraph PersistenceTier["🗄️ Enterprise Cloud Infrastructure"]
-        NeonDB[("Neon Serverless PostgreSQL (AWS us-west-2)\nConnection Pooling • Instant Failover")]
-        CloudinaryCDN[("Cloudinary Media Cloud CDN\nGlobal Edge Caching • Auto WebP")]
+        NeonDB[("Neon Serverless PostgreSQL (AWS us-west-2)<br/>Connection Pooling • Instant Failover")]
+        CloudinaryCDN[("Cloudinary Media Cloud CDN<br/>Global Edge Caching • Auto WebP")]
         WhatsAppAPI["Meta WhatsApp Business Cloud API (Graph v21)"]
         UptimeMonitor["UptimeRobot 24/7 Automated Health Ping"]
     end
@@ -137,10 +141,10 @@ flowchart TD
 
 | Layer | Technologies & Tools |
 | :--- | :--- |
-| **Frontend Framework** | **React 19**, **TypeScript 5.x**, **Vite 6.x** |
-| **Styling & Design System** | Custom Artisan Design Tokens, Tailwind CSS, Lucide Icons, Canvas Confetti |
-| **Backend Framework** | **Python 3.14**, **Django 5.2**, **Django REST Framework 3.18** |
-| **Database & ORM** | **Neon Serverless PostgreSQL (v18)** with Connection Pooling & SSL |
+| **Frontend Framework** | **React 19**, **TypeScript 6.0**, **Vite 8.x**, **Three.js** |
+| **Styling & Design System** | Custom Artisan CSS Design Tokens, Mobile-First Responsive Grids, Lucide Icons, Canvas Confetti |
+| **Backend Framework** | **Python 3**, **Django 5.x**, **Django REST Framework** |
+| **Database & ORM** | **Neon Serverless PostgreSQL** with Connection Pooling & SSL |
 | **Media & Asset CDN** | **Cloudinary Cloud Media Storage** (`django-cloudinary-storage`) |
 | **Authentication & RBAC** | SimpleJWT with custom claims (Unified Phone/Email Login, `OWNER_ADMIN` vs `CUSTOMER`) |
 | **API Documentation** | **drf-spectacular** (OpenAPI 3.0, Swagger UI & Redoc) |
@@ -219,7 +223,7 @@ python manage.py runserver
   📍 Kushtia, Bangladesh
 
   [![GitHub](https://img.shields.io/badge/GitHub-ripro805-181717?style=flat&logo=github)](https://github.com/ripro805)
-  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Rifat_Rizvi-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/md-rifat-islam-rizvi-a481682b1/)
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Rifat_Rizvi-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/md-rifat-islam-rizvi-9b5273328/)
   [![Facebook](https://img.shields.io/badge/Facebook-ripro.805-1877F2?style=flat&logo=facebook)](https://www.facebook.com/ripro.805/)
   [![Email](https://img.shields.io/badge/Email-rifatrizviofficial001@gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:rifatrizviofficial001@gmail.com)
 
@@ -231,4 +235,4 @@ python manage.py runserver
 
 This software is licensed under the [MIT License](LICENSE) with all proprietary branding, trademark imagery, and bakery commercial assets reserved by **Fresh Cake by Prova**.
 
-*Engineered with precision, luxury aesthetics, and robust full-stack architecture for FRESH CAKE by PROVA.*
+*Engineered with precision, luxury aesthetics, and robust full-stack architecture for **Fresh Cake by Prova**.*
