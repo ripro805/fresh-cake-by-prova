@@ -14,6 +14,7 @@ import { useSettings } from '../../context/SettingsContext';
 
 import { BrandLogo } from './BrandLogo';
 import { DeveloperProfileModal } from './DeveloperProfileModal';
+import { Reveal } from './Reveal';
 
 export const Footer: React.FC = () => {
   const { settings } = useSettings();
@@ -31,37 +32,37 @@ export const Footer: React.FC = () => {
             gap: '1.75rem',
             textAlign: 'center'
           }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Reveal variant="fade-up" delay={40} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', marginBottom: '0.75rem' }}>
                 <Heart size={22} />
               </div>
               <h4 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>Handmade with Love</h4>
               <p style={{ fontSize: '0.85rem' }}>Baked fresh in small batches using premium artisan ingredients.</p>
-            </div>
+            </Reveal>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Reveal variant="fade-up" delay={120} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', marginBottom: '0.75rem' }}>
                 <Sparkles size={22} />
               </div>
               <h4 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>Bespoke Custom Designs</h4>
               <p style={{ fontSize: '0.85rem' }}>Personalized cakes tailored for milestone birthdays and weddings.</p>
-            </div>
+            </Reveal>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Reveal variant="fade-up" delay={200} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', marginBottom: '0.75rem' }}>
                 <Clock size={22} />
               </div>
               <h4 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>Freshly Prepared to Order</h4>
               <p style={{ fontSize: '0.85rem' }}>Carefully packaged to arrive pristine and delicious at your door.</p>
-            </div>
+            </Reveal>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Reveal variant="fade-up" delay={280} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', marginBottom: '0.75rem' }}>
                 <ShieldCheck size={22} />
               </div>
               <h4 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>Reliable Tracking & Care</h4>
               <p style={{ fontSize: '0.85rem' }}>Track your bake from kitchen preparation to final handover.</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

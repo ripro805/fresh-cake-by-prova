@@ -20,6 +20,7 @@ import { ProductCard } from '../components/product/ProductCard';
 import { useSettings } from '../context/SettingsContext';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { Pagination } from '../components/common/Pagination';
+import { Reveal } from '../components/common/Reveal';
 
 interface ShopPageProps {
   forcedCategory?: Category;
@@ -735,8 +736,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({ forcedCategory }) => {
             ) : (
               <>
                 <div className={viewMode === 'grid' ? 'grid-3' : 'grid-1'}>
-                  {products.map(product => (
-                    <ProductCard key={product.id} product={product} />
+                  {products.map((product, idx) => (
+                    <Reveal key={product.id} variant="fade-up" delay={Math.min((idx % 6) * 70, 350)}>
+                      <ProductCard product={product} />
+                    </Reveal>
                   ))}
                 </div>
 

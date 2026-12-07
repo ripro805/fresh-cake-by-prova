@@ -52,7 +52,7 @@ const AppLayout: React.FC = () => {
       
       {!isAdminRoute && <Navbar />}
 
-      <div style={{ flexGrow: 1 }}>
+      <div key={location.pathname} className="page-transition" style={{ flexGrow: 1 }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />

@@ -10,7 +10,9 @@ import {
   Send,
   Star,
   Layers,
-  ChevronRight
+  ChevronRight,
+  Quote,
+  CheckCircle2
 } from 'lucide-react';
 import { Product } from '../types';
 import { storeService } from '../services/storeService';
@@ -18,6 +20,7 @@ import { ProductCard } from '../components/product/ProductCard';
 import { useSettings } from '../context/SettingsContext';
 import { RealCake3DInteractive } from '../components/common/RealCake3DInteractive';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { Reveal } from '../components/common/Reveal';
 
 export const HomePage: React.FC = () => {
   const { settings, showToast } = useSettings();
@@ -68,7 +71,7 @@ export const HomePage: React.FC = () => {
         overflow: 'hidden'
       }}>
         {/* Subtle decorative background glow */}
-        <div style={{
+        <div className="hero-glow-orb" style={{
           position: 'absolute',
           top: '-15%',
           right: '-10%',
@@ -89,7 +92,7 @@ export const HomePage: React.FC = () => {
           }}>
             
             {/* Left Column: Copy & CTAs */}
-            <div style={{ minWidth: 0 }}>
+            <Reveal variant="fade-right" duration={700} style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                 <BrandLogo size="xs" showWordmark={true} />
                 <div className="section-tag" style={{ margin: 0 }}>
@@ -168,12 +171,12 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Column: Real 3D Interactive Cake Studio */}
-            <div style={{ position: 'relative', minWidth: 0 }}>
+            <Reveal variant="zoom-in" delay={150} duration={750} style={{ position: 'relative', minWidth: 0 }}>
               <RealCake3DInteractive />
-            </div>
+            </Reveal>
 
           </div>
         </div>
@@ -182,7 +185,7 @@ export const HomePage: React.FC = () => {
       {/* 2. FEATURED CATEGORIES (ONLY 3: Cakes, Donuts, Momos - Cakes Primary) */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-secondary)' }}>
         <div className="container">
-          <div className="section-header">
+          <Reveal variant="fade-up" className="section-header">
             <span className="section-tag">
               <Layers size={14} /> Curated Offerings
             </span>
@@ -190,7 +193,7 @@ export const HomePage: React.FC = () => {
             <p className="section-desc">
               We focus on what we do best: exquisite cakes, gourmet donuts, and savory Himalayan momos.
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
@@ -199,7 +202,7 @@ export const HomePage: React.FC = () => {
           }}>
             
             {/* 1. CAKES CARD (Prominent & Large, 6 columns on desktop) */}
-            <div className="specialty-card-wide" style={{
+            <Reveal variant="fade-up" delay={50} className="specialty-card-wide luxury-card-hover" style={{
               gridColumn: 'span 6',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -238,10 +241,10 @@ export const HomePage: React.FC = () => {
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* 2. DONUTS CARD (3 columns) */}
-            <div className="specialty-card-narrow" style={{
+            <Reveal variant="fade-up" delay={160} className="specialty-card-narrow luxury-card-hover" style={{
               gridColumn: 'span 3',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -274,10 +277,10 @@ export const HomePage: React.FC = () => {
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* 3. MOMOS CARD (3 columns) */}
-            <div className="specialty-card-narrow" style={{
+            <Reveal variant="fade-up" delay={260} className="specialty-card-narrow luxury-card-hover" style={{
               gridColumn: 'span 3',
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
@@ -310,7 +313,7 @@ export const HomePage: React.FC = () => {
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
           </div>
         </div>
@@ -329,7 +332,7 @@ export const HomePage: React.FC = () => {
       {/* 3. BESTSELLING CAKES SHOWCASE */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <div className="container">
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '3rem', gap: '1rem' }}>
+          <Reveal variant="fade-up" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '3rem', gap: '1rem' }}>
             <div>
               <span className="section-tag">
                 <Cake size={14} /> Most Cherished
@@ -343,11 +346,13 @@ export const HomePage: React.FC = () => {
               <span>View All Cakes</span>
               <ArrowRight size={16} />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid-4">
-            {bestsellingCakes.map(product => (
-              <ProductCard key={product.id} product={product} />
+            {bestsellingCakes.map((product, idx) => (
+              <Reveal key={product.id} variant="fade-up" delay={idx * 90}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -356,7 +361,7 @@ export const HomePage: React.FC = () => {
       {/* 4. SIGNATURE COLLECTION EDITORIAL SHOWCASE (Tub Cakes, Mart Cakes, Cup Cakes, Customized Cakes) */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <div className="section-header">
+          <Reveal variant="fade-up" className="section-header">
             <span className="section-tag">
               <Sparkles size={14} /> The Signature Edit
             </span>
@@ -364,7 +369,7 @@ export const HomePage: React.FC = () => {
             <p className="section-desc">
               Whether you want an intimate treat for yourself or a charming gift for a loved one, explore our signature dessert formats.
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
@@ -372,7 +377,7 @@ export const HomePage: React.FC = () => {
             gap: '1.75rem'
           }}>
             {/* Tub Cakes Feature Card */}
-            <div style={{
+            <Reveal variant="fade-up" delay={60} className="luxury-card-hover" style={{
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
@@ -394,10 +399,10 @@ export const HomePage: React.FC = () => {
                   <span>Shop Tub Cakes</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             {/* Mart Cakes Feature Card */}
-            <div style={{
+            <Reveal variant="fade-up" delay={140} className="luxury-card-hover" style={{
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
@@ -419,10 +424,10 @@ export const HomePage: React.FC = () => {
                   <span>Shop Mart Cakes</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             {/* Cupcakes Feature Card */}
-            <div style={{
+            <Reveal variant="fade-up" delay={220} className="luxury-card-hover" style={{
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
@@ -444,10 +449,10 @@ export const HomePage: React.FC = () => {
                   <span>Shop Cupcakes</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             {/* Customized Feature Card */}
-            <div style={{
+            <Reveal variant="fade-up" delay={300} className="luxury-card-hover" style={{
               backgroundColor: 'var(--bg-surface)',
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
@@ -469,7 +474,7 @@ export const HomePage: React.FC = () => {
                   <span>Create Custom Cake</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -488,7 +493,7 @@ export const HomePage: React.FC = () => {
             gap: '3rem',
             alignItems: 'center'
           }}>
-            <div>
+            <Reveal variant="fade-right">
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -524,10 +529,10 @@ export const HomePage: React.FC = () => {
                   <span>View Custom Gallery</span>
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             {/* Custom Cake Art Visual */}
-            <div style={{
+            <Reveal variant="zoom-in" delay={140} className="luxury-card-hover" style={{
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)',
@@ -538,7 +543,7 @@ export const HomePage: React.FC = () => {
                 alt="FRESH CAKE by PROVA Bespoke Multi-Tier Cake"
                 style={{ width: '100%', height: 'auto', maxHeight: '440px', objectFit: 'cover' }}
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -546,7 +551,7 @@ export const HomePage: React.FC = () => {
       {/* 6. DONUTS & MOMOS SHOWCASE SECTION (Secondary to cakes) */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <div className="container">
-          <div className="section-header">
+          <Reveal variant="fade-up" className="section-header">
             <span className="section-tag">
               <Sparkles size={14} /> Warm Delights
             </span>
@@ -554,7 +559,7 @@ export const HomePage: React.FC = () => {
             <p className="section-desc">
               Carefully baked sweet brioche donuts and comforting savory dumplings, freshly prepared every day.
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
@@ -563,7 +568,7 @@ export const HomePage: React.FC = () => {
           }}>
             {/* Donut Showcase Card */}
             {donutHighlight && (
-              <div style={{
+              <Reveal variant="fade-up" delay={80} className="luxury-card-hover" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 overflow: 'hidden',
@@ -592,12 +597,12 @@ export const HomePage: React.FC = () => {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             )}
 
             {/* Momo Showcase Card */}
             {momoHighlight && (
-              <div style={{
+              <Reveal variant="fade-up" delay={180} className="luxury-card-hover" style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)',
                 overflow: 'hidden',
@@ -626,7 +631,7 @@ export const HomePage: React.FC = () => {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             )}
           </div>
         </div>
@@ -635,20 +640,20 @@ export const HomePage: React.FC = () => {
       {/* 7. WHY CHOOSE US? (4 Cards) */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <div className="section-header">
+          <Reveal variant="fade-up" className="section-header">
             <span className="section-tag">Our Promise</span>
             <h2 className="section-title">Why Choose FRESH CAKE by PROVA</h2>
             <p className="section-desc">
               Every creation is prepared with artisanal patience and high quality ingredients.
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: '1.75rem'
           }}>
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
+            <Reveal variant="fade-up" delay={60} className="luxury-card-hover" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', margin: '0 auto 1.25rem auto' }}>
                 <Heart size={26} />
               </div>
@@ -656,9 +661,9 @@ export const HomePage: React.FC = () => {
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                 Hand-baked from scratch with warm dedication and precision to ensure each bite feels like a celebration.
               </p>
-            </div>
+            </Reveal>
 
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
+            <Reveal variant="fade-up" delay={140} className="luxury-card-hover" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', margin: '0 auto 1.25rem auto' }}>
                 <Sparkles size={26} />
               </div>
@@ -666,9 +671,9 @@ export const HomePage: React.FC = () => {
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                 Contemporary aesthetics featuring silk smooth buttercream piping, gold leaf accents, and fresh botanicals.
               </p>
-            </div>
+            </Reveal>
 
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
+            <Reveal variant="fade-up" delay={220} className="luxury-card-hover" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', margin: '0 auto 1.25rem auto' }}>
                 <ShieldCheck size={26} />
               </div>
@@ -676,9 +681,9 @@ export const HomePage: React.FC = () => {
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                 Real Belgian chocolate, pure dairy butter, rich cream cheese, and fragrant Madagascar vanilla.
               </p>
-            </div>
+            </Reveal>
 
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
+            <Reveal variant="fade-up" delay={300} className="luxury-card-hover" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', textAlign: 'center' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-primary)', margin: '0 auto 1.25rem auto' }}>
                 <Clock size={26} />
               </div>
@@ -686,7 +691,7 @@ export const HomePage: React.FC = () => {
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                 Tailored for birthdays, anniversaries, graduations, family gatherings, and everyday sweet indulgences.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -701,7 +706,7 @@ export const HomePage: React.FC = () => {
             alignItems: 'center'
           }}>
             {/* Story Visual */}
-            <div style={{
+            <Reveal variant="fade-right" className="luxury-card-hover" style={{
               borderRadius: 'var(--radius-xl)',
               overflow: 'hidden',
               boxShadow: 'var(--shadow-lg)',
@@ -713,10 +718,10 @@ export const HomePage: React.FC = () => {
                 alt="Baking with passion at FRESH CAKE by PROVA"
                 style={{ width: '100%', height: 'auto', maxHeight: '500px', objectFit: 'cover' }}
               />
-            </div>
+            </Reveal>
 
             {/* Story Copy */}
-            <div>
+            <Reveal variant="fade-left" delay={120}>
               <div className="section-tag">
                 <Heart size={14} /> Our Heart &amp; Craft
               </div>
@@ -749,80 +754,112 @@ export const HomePage: React.FC = () => {
                 <span>Start Your Cake Journey</span>
                 <ArrowRight size={16} />
               </Link>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 9. CUSTOMER TESTIMONIALS (With clean preview state) */}
+      {/* 9. CUSTOMER TESTIMONIALS (Enhanced Animated Showcase) */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-subtle)' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-tag">Guest Experiences</span>
+          <Reveal variant="fade-up" className="section-header">
+            <span className="section-tag">
+              <Star size={14} /> Guest Experiences • 4.9 / 5.0
+            </span>
             <h2 className="section-title">Kind Words From Celebrations</h2>
             <p className="section-desc">
               Real joy and sweet memories shared by customers who celebrated with us.
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '1.75rem'
           }}>
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', color: '#D97706', marginBottom: '0.75rem' }}>
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+            <Reveal variant="fade-up" delay={60} className="review-card" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                <div className="review-stars" style={{ display: 'flex', gap: '3px', color: '#D97706' }}>
+                  {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+                </div>
+                <div className="review-quote-badge" style={{ width: '34px', height: '34px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', color: 'var(--brand-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Quote size={16} />
+                </div>
               </div>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.5rem', lineHeight: 1.65, flexGrow: 1 }}>
                 &ldquo;The Golden Caramel Drip Cake was the absolute star of my daughter's 18th birthday! Not overly sweet, beautifully balanced with Swiss buttercream, and the gold flakes made it look royal.&rdquo;
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)' }}>
-                  AR
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)', flexShrink: 0 }}>
+                    AR
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Anika Rahman</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Banani, Dhaka • Birthday Cake</div>
+                  </div>
                 </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Anika Rahman</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Banani, Dhaka • Birthday Cake</div>
-                </div>
+                <span className="badge badge-success" style={{ fontSize: '0.68rem', padding: '0.2rem 0.55rem' }}>
+                  <CheckCircle2 size={11} /> Verified
+                </span>
               </div>
-            </div>
+            </Reveal>
 
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', color: '#D97706', marginBottom: '0.75rem' }}>
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+            <Reveal variant="fade-up" delay={160} className="review-card" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                <div className="review-stars" style={{ display: 'flex', gap: '3px', color: '#D97706' }}>
+                  {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+                </div>
+                <div className="review-quote-badge" style={{ width: '34px', height: '34px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', color: 'var(--brand-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Quote size={16} />
+                </div>
               </div>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.5rem', lineHeight: 1.65, flexGrow: 1 }}>
                 &ldquo;We ordered a custom 2-tier cake and a box of artisan donuts. The attention to detail on the floral sugarcraft was breathtaking. Prompt updates on WhatsApp throughout!&rdquo;
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)' }}>
-                  SC
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)', flexShrink: 0 }}>
+                    SC
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Sabrina Chowdhury</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Gulshan 2, Dhaka • Custom Order</div>
+                  </div>
                 </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Sabrina Chowdhury</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Gulshan 2, Dhaka • Custom Order</div>
-                </div>
+                <span className="badge badge-success" style={{ fontSize: '0.68rem', padding: '0.2rem 0.55rem' }}>
+                  <CheckCircle2 size={11} /> Verified
+                </span>
               </div>
-            </div>
+            </Reveal>
 
-            <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', color: '#D97706', marginBottom: '0.75rem' }}>
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+            <Reveal variant="fade-up" delay={260} className="review-card" style={{ backgroundColor: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                <div className="review-stars" style={{ display: 'flex', gap: '3px', color: '#D97706' }}>
+                  {[...Array(5)].map((_, i) => <Star key={i} size={16} fill="#D97706" />)}
+                </div>
+                <div className="review-quote-badge" style={{ width: '34px', height: '34px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', color: 'var(--brand-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Quote size={16} />
+                </div>
               </div>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', fontStyle: 'italic', marginBottom: '1.5rem', lineHeight: 1.65, flexGrow: 1 }}>
                 &ldquo;The Salted Caramel Fudge Tub Cake is hands down the best dessert in town. Grab a spoon and you won't be able to stop. Also the spicy momos are surprisingly authentic!&rdquo;
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)' }}>
-                  TH
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: 'var(--brand-accent-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--brand-primary)', flexShrink: 0 }}>
+                    TH
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Tanvir Hossain</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Upazila Road, Kushtia • Tub Cakes &amp; Momos</div>
+                  </div>
                 </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Tanvir Hossain</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Upazila Road, Kushtia • Tub Cakes &amp; Momos</div>
-                </div>
+                <span className="badge badge-success" style={{ fontSize: '0.68rem', padding: '0.2rem 0.55rem' }}>
+                  <CheckCircle2 size={11} /> Verified
+                </span>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -830,41 +867,35 @@ export const HomePage: React.FC = () => {
       {/* 10. SOCIAL PHOTO GALLERY */}
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <div className="container">
-          <div className="section-header" style={{ marginBottom: '2rem' }}>
+          <Reveal variant="fade-up" className="section-header" style={{ marginBottom: '2rem' }}>
             <span className="section-tag">Visual Storytelling</span>
             <h2 className="section-title">Moments from the Bakehouse</h2>
             <p className="section-desc">
               Follow our daily baking adventures on social media <strong>@freshcakebyprova</strong>
             </p>
-          </div>
+          </Reveal>
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
             gap: '1rem',
             marginBottom: '2rem'
           }}>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/hero_cake.jpg" alt="Gallery 1" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/category_donuts.jpg" alt="Gallery 2" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/tub_cake.jpg" alt="Gallery 3" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/mart_cake.jpg" alt="Gallery 4" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/category_momos.jpg" alt="Gallery 5" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
-            <div style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
-              <img src="/images/custom_cake_art.jpg" alt="Gallery 6" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
+            {[
+              { src: '/images/hero_cake.jpg', alt: 'Gallery 1' },
+              { src: '/images/category_donuts.jpg', alt: 'Gallery 2' },
+              { src: '/images/tub_cake.jpg', alt: 'Gallery 3' },
+              { src: '/images/mart_cake.jpg', alt: 'Gallery 4' },
+              { src: '/images/category_momos.jpg', alt: 'Gallery 5' },
+              { src: '/images/custom_cake_art.jpg', alt: 'Gallery 6' }
+            ].map((img, idx) => (
+              <Reveal key={img.src} variant="zoom-in" delay={idx * 65} className="instagram-tile" style={{ aspectRatio: '1/1', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
+                <img src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </Reveal>
+            ))}
           </div>
 
-          <div style={{ textAlign: 'center' }}>
+          <Reveal variant="fade-up" delay={150} style={{ textAlign: 'center' }}>
             <a 
               href={settings.social_instagram} 
               target="_blank" 
@@ -874,13 +905,13 @@ export const HomePage: React.FC = () => {
               <span>Follow On Instagram</span>
               <ArrowRight size={16} />
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 11. NEWSLETTER SUBSCRIPTION */}
       <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '4rem 1.5rem', borderTop: '1px solid var(--border-subtle)' }}>
-        <div className="container-narrow" style={{ textAlign: 'center' }}>
+        <Reveal variant="fade-up" className="container-narrow" style={{ textAlign: 'center' }}>
           <span className="section-tag">
             <Sparkles size={14} /> Stay Connected
           </span>
@@ -906,7 +937,7 @@ export const HomePage: React.FC = () => {
               <Send size={15} />
             </button>
           </form>
-        </div>
+        </Reveal>
       </section>
 
     </div>
